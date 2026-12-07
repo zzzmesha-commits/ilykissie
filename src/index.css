@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pixel-gif {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(1.024) scaleX(1.008);
+  }
+}
+
+@keyframes ear-twitch-left {
+  0%, 72%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  76% {
+    transform: rotate(4.2deg) scaleY(0.95);
+  }
+  80% {
+    transform: rotate(-2.5deg) scaleY(1.02);
+  }
+  84% {
+    transform: rotate(3deg) scaleY(0.97);
+  }
+  89% {
+    transform: rotate(0deg) scaleY(1);
+  }
+}
+
+@keyframes ear-twitch-right {
+  0%, 68%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  72% {
+    transform: rotate(-4.2deg) scaleY(0.95);
+  }
+  76% {
+    transform: rotate(2.5deg) scaleY(1.02);
+  }
+  80% {
+    transform: rotate(-3deg) scaleY(0.97);
+  }
+  85% {
+    transform: rotate(0deg) scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
